@@ -273,6 +273,14 @@
   body.night .availwrap { border-top-color: rgba(224, 154, 171, .35); }
   body.night footer { background: rgba(24, 21, 30, .9); color: #8d8299; }
   body.night p[style*="color:#b58a95"] { color: #9a8ba8 !important; }
+  body.night {
+    background-image:
+      url("tile-night.png"),
+      radial-gradient(circle at 12% 8%,  rgba(120, 40, 55, .30) 0, transparent 45%),
+      radial-gradient(circle at 88% 12%, rgba(30, 80, 55, .30) 0, transparent 45%),
+      linear-gradient(rgba(60, 55, 75, .35) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(60, 55, 75, .35) 1px, transparent 1px);
+  }
 
   @media (prefers-reduced-motion: reduce) { .skin-body { animation: none; } }
 
