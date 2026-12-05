@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TheyByte — Staff Portfolio</title>
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    color: #6f6478;
+    background-color: #fbf7fb;
+
+    /* Christmas background: a snowflake tile, then a soft red/green
+       gradient wash, then a block grid and pixel speckle.            */
+    background-image:
+      url("tile.png"),
+      radial-gradient(circle at 12% 8%,  rgba(200, 60, 70, .16) 0, transparent 45%),
+      radial-gradient(circle at 88% 12%, rgba(40, 120, 70, .16) 0, transparent 45%),
+      linear-gradient(rgba(230, 220, 235, .5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(230, 220, 235, .5) 1px, transparent 1px);
+    background-size:
+      96px 96px,
+      100% 100%,
+      100% 100%,
+      32px 32px,
+      32px 32px;
+    background-repeat: repeat, no-repeat, no-repeat, repeat, repeat;
+    background-attachment: fixed, fixed, fixed, scroll, scroll;
+  }
+
+  .card {
+    max-width: 860px;
+    margin: 48px auto;
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(3px);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 14px 40px rgba(150, 60, 80, .22);
+  }
+
+  /* ---------- banner ---------- */
+  .banner {
+    position: relative;
+    background: linear-gradient(160deg, #ffdfe3 0%, #fff4e8 45%, #dff0e2 100%);
+    padding: 30px 20px 62px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .tags {
+    position: relative;
+    z-index: 3;
+    display: inline-block;
+    background: rgba(255, 255, 255, .82);
+    border-radius: 999px;
+    padding: 9px 26px;
+    font-size: clamp(11px, 2.6vw, 14px);
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #b5566a;
+    box-shadow: 0 3px 10px rgba(160, 80, 90, .16);
+  }
+  .banner h1 {
+    position: relative;
+    z-index: 3;
+    margin: 16px 0 0;
+    font-size: clamp(44px, 11vw, 84px);
+    font-weight: 900;
+    letter-spacing: 1px;
+    line-height: 1.05;
+    color: #fff;
+    text-shadow: 0 4px 0 #d9536a, 0 8px 0 #2f6b45,
+                 0 12px 20px rgba(120, 60, 70, .25);
+  }
+  .banner .blk { position: absolute; border-radius: 4px; opacity: .5; z-index: 1; }
+  .blk.b1 { left: 4%;  top: 62%; width: 34px; height: 34px; background: #ffffff; }
+  .blk.b2 { left: 15%; top: 22%; width: 24px; height: 24px; background: #bfe3c8; }
+  .blk.b3 { right: 5%; top: 58%; width: 32px; height: 32px; background: #ffc9d2; }
+  .blk.b4 { right: 17%; top: 20%; width: 22px; height: 22px; background: #ffffff; }
+  .blk.b5 { left: 46%; top: 12%; width: 18px; height: 18px; background: #fff0d8; }
+  .banner::after {
+    content: "";
+    position: absolute;
+    left: -5%; right: -5%; bottom: -26px;
+    height: 52px;
+    background: rgba(255, 255, 255, .94);
+    border-radius: 50%;
+    z-index: 4;
+  }
+
+  /* ---------- icon nav ---------- */
+  nav {
+    display: flex; justify-content: center; align-items: flex-start;
+    gap: clamp(14px, 5vw, 40px); flex-wrap: wrap;
+    padding: 42px 20px 10px;
+  }
+  nav a {
+    text-decoration: none; color: #b5566a; font-weight: 800; font-size: 15px;
+    letter-spacing: .5px; text-align: center; cursor: pointer;
+    transition: transform .15s ease, color .15s ease;
+  }
+  nav a:hover { transform: translateY(-4px); color: #2f6b45; }
+  nav img {
+    display: block; width: 62px; height: 62px; margin: 0 auto 8px;
+    object-fit: contain; image-rendering: pixelated;
+  }
+  .hint {
+    text-align: center; font-size: 11px; letter-spacing: 1.4px;
+    font-weight: 700; color: #c48f9c; padding: 6px 16px 34px;
+    text-transform: uppercase;
+  }
+
+  /* ---------- about ---------- */
+  main { padding: 0 clamp(20px, 5vw, 44px) 20px; }
+
+  .aboutwrap { display: flex; gap: 34px; align-items: flex-start; flex-wrap: wrap; }
+  .abouttext { flex: 1 1 300px; min-width: 260px; }
+  .faceside  { flex: 0 0 auto; padding-top: 4px; margin: 0 auto; }
+
+  /* the character, built from the real skin texture */
+  .skin-body {
+    width: 240px;
+    height: 510px;
+    background-image: url("skin/body1.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 16px 26px rgba(150, 90, 100, .28));
+    animation: blinkbody 5.2s steps(1, end) infinite;
+  }
+  @keyframes blinkbody {
+    0%,  44% { background-image: url("skin/body1.png"); }
+    70%      { background-image: url("skin/body2.png"); }
+    74%      { background-image: url("skin/body3.png"); }
+    78%      { background-image: url("skin/body4.png"); }
+    82%      { background-image: url("skin/body5.png"); }
+    86%      { background-image: url("skin/body6.png"); }
+    92%, 100%{ background-image: url("skin/body1.png"); }
+  }
+  .skincap {
+    text-align: center; font-size: 11px; letter-spacing: 1.2px;
+    text-transform: uppercase; color: #c48f9c; font-weight: 700;
+    margin-top: 12px;
+  }
+
+  h2 {
+    text-align: center; color: #2f6b45; font-size: 34px;
+    font-weight: 900; margin: 30px 0 14px;
+  }
+  h2 .slash { color: #d9536a; font-size: .55em; }
+  p { line-height: 1.65; }
+
+  /* ---------- bio paragraphs ---------- */
+  .bio {
+    background: rgba(255, 255, 255, .78);
+    border-left: 5px solid #bfe3c8;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 0 0 14px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .bio:nth-of-type(2n) { border-left-color: #f0c9d2; }
+  .bio strong { color: #2f6b45; }
+
+  /* ---------- lists ---------- */
+  ul.plain { list-style: none; padding: 0; margin: 0 auto; max-width: 640px; }
+  ul.plain li {
+    position: relative;
+    background: rgba(255, 255, 255, .78);
+    border-left: 5px solid #f0c9d2;
+    border-radius: 12px;
+    padding: 12px 16px 12px 44px;
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+  ul.plain li::before {
+    content: "";
+    position: absolute; left: 18px; top: 20px;
+    width: 10px; height: 10px; border-radius: 2px; background: #f0c9d2;
+  }
+  ul.plain li:nth-child(2n) { border-left-color: #bfe3c8; }
+  ul.plain li:nth-child(2n)::before { background: #a9d8b8; }
+  ul.plain li strong { color: #2f6b45; }
+
+  ul.plain li.yes::before {
+    content: "✓"; background: none; color: #2f8a55;
+    font-size: 19px; font-weight: 900;
+    left: 14px; top: 10px; width: auto; height: auto; border-radius: 0;
+  }
+  ul.plain li.no::before {
+    content: "✕"; background: none; color: #d9536a;
+    font-size: 17px; font-weight: 900;
+    left: 15px; top: 11px; width: auto; height: auto; border-radius: 0;
+  }
+  ul.plain li.yes { border-left-color: #bfe3c8; }
+  ul.plain li.no  { border-left-color: #f5c2cc; }
+  ul.plain li.no strong { color: #d9536a; }
+
+  /* Current / Past group headings in Experience */
+  .grouph {
+    max-width: 640px;
+    margin: 24px auto 10px;
+    padding-left: 4px;
+    font-size: 15px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #b5566a;
+    border-bottom: 0;
+  }
+  .grouph:first-of-type { margin-top: 6px; }
+
+  .cols { display: flex; gap: 26px; flex-wrap: wrap; justify-content: center; }
+  .cols > div { flex: 1 1 300px; min-width: 260px; }
+  .cols h3 {
+    font-size: 15px; letter-spacing: 1.4px; text-transform: uppercase;
+    margin: 0 0 12px; text-align: center; color: #b5566a;
+  }
+
+  .iconrow {
+    display: flex; justify-content: center; gap: clamp(10px, 4vw, 26px);
+    flex-wrap: wrap; margin: 6px 0 30px;
+  }
+  .iconrow img {
+    width: 54px; height: 54px; object-fit: contain; image-rendering: pixelated;
+  }
+
+  .links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 30px; }
+  .links a {
+    display: inline-block; background: #ffd9df; color: #a8455a;
+    text-decoration: none; font-weight: 800; font-size: 14px;
+    padding: 11px 22px; border-radius: 22px; box-shadow: 0 4px 0 #eeb7c1;
+  }
+  .links a:nth-child(2n) { background: #cfe9d6; color: #2f6b45; box-shadow: 0 4px 0 #a9d8b8; }
+  .links a:active { transform: translateY(3px); box-shadow: 0 1px 0 #eeb7c1; }
+
+  /* ---------- tab panels ---------- */
+  .tab { display: none; }
+  .tab.active { display: block; animation: fadein .28s ease; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(6px); }
+                      to   { opacity: 1; transform: none; } }
+
+  nav a.current { color: #2f6b45; }
+  nav a.current img { filter: drop-shadow(0 0 6px rgba(47,107,69,.45)); }
+
+  .availwrap {
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 2px dashed rgba(217, 83, 106, .35);
+  }
+  .availwrap h2 { margin-top: 0; font-size: 26px; }
+
+  @media (prefers-reduced-motion: reduce) { .skin-body { animation: none; } }
+
+  footer {
+    text-align: center; font-size: 12px; color: #b58a95;
+    padding: 22px 20px 30px; background: rgba(255, 249, 249, .9);
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <header class="banner">
+    <span class="blk b1"></span>
+    <span class="blk b2"></span>
+    <span class="blk b3"></span>
+    <span class="blk b4"></span>
+    <span class="blk b5"></span>
+    <div class="tags">HE/HIM &nbsp;|&nbsp; 16 &nbsp;|&nbsp; EST</div>
+    <h1>TheyByte</h1>
+  </header>
+
+  <nav>
+    <a data-tab="about"><img src="icon-about.png" alt="">ABOUT</a>
+    <a data-tab="experience"><img src="icon-exp.png" alt="">EXPERIENCE</a>
+    <a data-tab="extra"><img src="icon-extra.png" alt="">EXTRAS</a>
+    <a data-tab="links"><img src="icon-links.png" alt="">LINKS</a>
+  </nav>
+
+  <p class="hint">Click on the icons above to see more!</p>
+
+  <main>
+
+    <div class="tab active" id="tab-about">
+
+      <div class="iconrow">
+        <img src="icons/row1.png" alt="">
+        <img src="icons/row2.png" alt="">
+        <img src="icons/row3.png" alt="">
+        <img src="icons/row4.png" alt="">
+        <img src="icons/row5.png" alt="">
+      </div>
+
+      <h2>TheyByte <span class="slash">//</span></h2>
+
+      <div class="aboutwrap">
+        <div class="abouttext">
+          <p class="bio">
+            Hey, I'm TheyByte — he/him, 16, and taken by my wonderful girlfriend 💗
+            I love cold weather, the colder the better, and red and green are my colours.
+            Most of the time I lowkey just chill out and vibe, but I genuinely love
+            getting to know people and hearing their stories, so come talk to me.
+          </p>
+
+          <p class="bio">
+            I enjoy helping users out with whatever they need, and I develop and manage
+            servers just to help out — not for the rank. I'd rather fix someone's problem
+            than chase a title.
+          </p>
+
+          <p class="bio">
+            I'm pretty patient, I stay calm when things get heated, and I'm happy to teach
+            someone instead of just doing it for them. If you need a hand with a ticket
+            or a plugin, I'll stick around until it's sorted.
+          </p>
+
+          <p class="bio" style="color:#b58a95;">
+            There's plenty more to learn about me — you'll pick up the rest as we talk.
+          </p>
+        </div>
+
+        <div class="faceside">
+          <div class="skin-body" role="img"
+               aria-label="TheyByte's Minecraft character, blinking"></div>
+          <div class="skincap">that's me</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tab" id="tab-experience">
+
+      <h2>Experience</h2>
+
+      <h3 class="grouph">Current</h3>
+      <ul class="plain">
+        <li class="yes"><strong>Manager</strong> — BagelSMP</li>
+        <li class="yes"><strong>JrMod</strong> — ShiftPVP</li>
+      </ul>
+
+      <h3 class="grouph">Past</h3>
+      <ul class="plain">
+        <li class="no"><strong>Staff Manager Assistant</strong> — SeaSMP</li>
+        <li class="no"><strong>Developer / Manager</strong> — BlastMC</li>
+      </ul>
+
+    </div>
+
+    <div class="tab" id="tab-extra">
+
+      <h2>Extras</h2>
+
+      <div class="cols">
+        <div>
+          <h3>I like</h3>
+          <ul class="plain">
+            <li class="yes">Staff who actually read the rules</li>
+            <li class="yes">Tickets with a clear description</li>
+            <li class="yes">Training new staff up properly</li>
+            <li class="yes">Calm, fair punishments</li>
+            <li class="yes">A team that talks to each other</li>
+          </ul>
+        </div>
+        <div>
+          <h3>I don't</h3>
+          <ul class="plain">
+            <li class="no">Toxicity for no reason</li>
+            <li class="no">Punishing someone before hearing both sides</li>
+            <li class="no">Staff who go quiet when things get busy</li>
+            <li class="no">Being DM'd only when someone needs something</li>
+            <li class="no">Demoting people over one mistake</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tab" id="tab-links">
+
+      <h2>Links</h2>
+
+      <div class="links">
+        <a href="https://namemc.com/profile/TheyByte.1" target="_blank" rel="noopener">NameMC</a>
+        <a href="https://discord.com/users/sarbyman" target="_blank" rel="noopener">Discord</a>
+      </div>
+
+      <p style="text-align:center;font-size:14px;color:#b58a95;">
+        Discord username: <strong>sarbyman</strong>
+      </p>
+
+    </div>
+
+    <div class="availwrap">
+      <h2>Availability</h2>
+      <p style="text-align:center;">
+        I'm usually around from <strong>10:30 AM to 12:00 AM EST</strong>.
+      </p>
+      <p style="font-size:14px;color:#b58a95;text-align:center;">
+        If you catch me outside those hours, message another staff member or leave it
+        with me — I'll reply as soon as I'm back.
+      </p>
+    </div>
+
+  </main>
+
+  <footer>
+    TheyByte &middot; Staff Portfolio &middot; Not affiliated with Mojang or Microsoft
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var tabs = document.querySelectorAll('.tab');
+    var links = document.querySelectorAll('nav a[data-tab]');
+
+    function show(name) {
+      var found = false;
+      tabs.forEach(function (t) {
+        var on = t.id === 'tab-' + name;
+        t.classList.toggle('active', on);
+        if (on) found = true;
+      });
+      if (!found) return;
+      links.forEach(function (a) {
+        a.classList.toggle('current', a.dataset.tab === name);
+      });
+    }
+
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        show(a.dataset.tab);
+        history.replaceState(null, '', '#' + a.dataset.tab);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    var h = (location.hash || '').replace('#', '');
+    if (h) show(h);
+  })();
+</script>
+
+</body>
+</html>
