@@ -253,6 +253,26 @@
     border-top: 2px dashed rgba(217, 83, 106, .35);
   }
   .availwrap h2 { margin-top: 0; font-size: 26px; }
+  /* ---------- night mode ---------- */
+  body.night { background-color: #14121a; color: #c9bfd6; }
+  body.night .card { background: rgba(30, 27, 38, .94); box-shadow: 0 14px 40px rgba(0, 0, 0, .5); }
+  body.night .banner { background: linear-gradient(160deg, #3a2430 0%, #2b2438 45%, #22302a 100%); }
+  body.night .tags { background: rgba(40, 36, 50, .9); color: #e09aab; }
+  body.night h2 { color: #8fc9a5; }
+  body.night .hint { color: #9a8ba8; }
+  body.night nav a { color: #e09aab; }
+  body.night nav a:hover, body.night nav a.current { color: #8fc9a5; }
+  body.night .bio,
+  body.night ul.plain li { background: rgba(42, 38, 52, .78); }
+  body.night .bio strong, body.night ul.plain li strong { color: #8fc9a5; }
+  body.night ul.plain li.no strong { color: #f08a9e; }
+  body.night .cols h3, body.night .grouph { color: #e09aab; }
+  body.night .skincap { color: #9a8ba8; }
+  body.night .links a { background: #4a2f38; color: #f0b8c4; box-shadow: 0 4px 0 #33202a; }
+  body.night .links a:nth-child(2n) { background: #26402f; color: #9fe0b8; box-shadow: 0 4px 0 #1a2b20; }
+  body.night .availwrap { border-top-color: rgba(224, 154, 171, .35); }
+  body.night footer { background: rgba(24, 21, 30, .9); color: #8d8299; }
+  body.night p[style*="color:#b58a95"] { color: #9a8ba8 !important; }
 
   @media (prefers-reduced-motion: reduce) { .skin-body { animation: none; } }
 
@@ -442,9 +462,18 @@
       });
     });
 
-    var h = (location.hash || '').replace('#', '');
+        var h = (location.hash || '').replace('#', '');
     if (h) show(h);
+
+    // ---- night mode: on after 8 PM, and before 7 AM ----
+    function nightCheck() {
+      var hr = new Date().getHours();
+      document.body.classList.toggle('night', hr >= 20 || hr < 7);
+    }
+    nightCheck();
+    setInterval(nightCheck, 60000);
   })();
+
 </script>
 
 </body>
